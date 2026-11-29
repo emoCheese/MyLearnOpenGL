@@ -1,4 +1,4 @@
-#include "shader.h"
+﻿#include "shader.h"
 #include "glm/gtc/type_ptr.hpp"
 #include <cstring>
 #include <string>
@@ -107,6 +107,27 @@ Shader::Shader(const char* vertexPath, const char* fragmentPath)
 	}
 	else 
 	{
+		// 走到这里，说明参数不是已存在的文件。只有当它确实像 GLSL 源码
+		// （有换行、有 # 指令）时才按字符串编译；否则说明其实是文件名写错了，
+		// 直接给出明确的报错，而不是把文件名丢给编译器，得到
+		// “unexpected floating point constant” 这种完全跑偏的语法错误。
+		const auto looksLikeGlsl = [](const char* code) {
+			return code != nullptr
+				&& std::strchr(code, '\n') != nullptr
+				&& std::strchr(code, '#') != nullptr;
+		};
+
+		if (!looksLikeGlsl(vertexPath) || !looksLikeGlsl(fragmentPath))
+		{
+			std::error_code ec;
+			std::cerr << "ERROR::SHADER::FILE_NOT_FOUND\n"
+				<< "  vertex  : " << (vertexPath ? vertexPath : "(null)") << '\n'
+				<< "  fragment: " << (fragmentPath ? fragmentPath : "(null)") << '\n'
+				<< "  cwd     : " << std::filesystem::current_path(ec) << '\n'
+				<< "  hint    : 着色器按当前工作目录查找，请确认文件名与可执行文件目录里拷贝过去的一致。\n";
+			return;
+		}
+
 		std::printf("从字符串读取\n");
 		vShaderCode = vertexPath;
 		fShaderCode = fragmentPath;
