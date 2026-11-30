@@ -18,7 +18,7 @@ void main()
     /// 获取光的方向
     vec3 lightDir = normalize(lightPos - FragPos);
 
-    /// 光照方向 与 法向量的点乘 = 光线方向与法线的夹角
+    /// 光照方向 与 法向量的点乘 = 光线方向与法线的夹角（注意这里必须都是单位向量）
     float diff = max(dot(norm, lightDir), 0.0);
     vec3 diffuse = diff * lightColor;
 

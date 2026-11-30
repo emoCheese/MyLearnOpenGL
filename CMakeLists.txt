@@ -31,6 +31,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # ---------------------------------------------------------------------------
 find_package(OpenGL REQUIRED)
 find_package(glfw3 CONFIG QUIET)
+find_package(assimp REQUIRED)
 
 if(TARGET glfw)
     message(STATUS "[glfw3] vcpkg: ${glfw3_DIR}")

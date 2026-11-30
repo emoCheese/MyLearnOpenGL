@@ -1,2 +1,3 @@
 add_subdirectory(01GettingStart)
 add_subdirectory(02Lighting)
+add_subdirectory(03ModelLoading)
