@@ -1,6 +1,3 @@
-
-
-
 add_library(mesh STATIC mesh.h mesh.cpp)
 
 target_include_directories(mesh PUBLIC

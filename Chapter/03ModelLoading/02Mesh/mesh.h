@@ -1,5 +1,6 @@
 #pragma once
 
+#include <assimp/types.h>
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <string>
@@ -13,8 +14,9 @@ struct Vertex {
 };
 
 struct Texture {
-        unsigned int id;
         std::string type;
+	unsigned int id;
+	aiString path;  // 我们储存纹理的路径用于与其它纹理进行比较
 };
 
 

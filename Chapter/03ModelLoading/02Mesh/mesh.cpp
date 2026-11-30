@@ -1,6 +1,6 @@
 #include "mesh.h"
 #include <utility>
-
+#include <format>
 
 
 Mesh::Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std::vector<Texture> textures)
@@ -17,14 +17,14 @@ void Mesh::Draw(Shader &shader)
         {
                 glActiveTexture(GL_TEXTURE0 + i); // 在绑定之前激活相应的纹理单元
                 // 获取纹理序号（diffuse_textureN 中的 N）
-                std::string number;
+                unsigned int number;
                 std::string name = m_textures[i].type;
                 if(name == "texture_diffuse")
-                number = std::to_string(diffuseNr++);
+                        number = diffuseNr++;
                 else if(name == "texture_specular")
-                number = std::to_string(specularNr++);
-
-                shader.setInt(("material." + name + number).c_str(), i);
+                        number = specularNr++;
+                const auto pos = std::format("material.{}{}", name, number);
+                shader.setInt(pos, i);
                 glBindTexture(GL_TEXTURE_2D, m_textures[i].id);
         }
         glActiveTexture(GL_TEXTURE0);
