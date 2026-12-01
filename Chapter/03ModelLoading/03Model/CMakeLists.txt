@@ -7,7 +7,7 @@ target_include_directories(model_loading PUBLIC
 
 target_link_libraries(model_loading
         PRIVATE
-                assimp::assimp OpenGL::GL glm::glm my_shader glad_core mesh stb_image camera
+                assimp::assimp OpenGL::GL glm::glm my_shader glad_core mesh stb_image camera my_glwindow
 
 )
 
